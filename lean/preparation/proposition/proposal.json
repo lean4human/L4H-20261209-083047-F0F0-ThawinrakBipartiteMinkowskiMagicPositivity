@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $I_i\\subseteq[n]$ for the right neighbors of the $i$-th left vertex and $e_j$ for the $j$-th standard coordinate vector of $\\mathbb{R}^n$. Set $\\Delta^0_{I_i}=\\operatorname{conv}(\\{0\\}\\cup\\{e_j:j\\in I_i\\})$",
+      "id": "bipartite-graph-and-simplex",
+      "lean_fragment": "def thawinrakTrimmedSimplex {n : ℕ} (I : Finset (Fin n)) : Set (Fin n → ℝ) :=\n  convexHull ℝ (insert 0 ((fun j => Pi.single j (1 : ℝ)) '' (I : Set (Fin n))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$P_G(\\mathbf{y})=\\sum_{i=1}^m y_i\\Delta^0_{I_i}$, a Minkowski sum.",
+      "id": "weighted-minkowski-sum",
+      "lean_fragment": "noncomputable def thawinrakPolytope {m n : ℕ}\n    (G : Fin m → Finset (Fin n)) (w : Fin m → ℕ) : Set (Fin n → ℝ) :=\n  ∑ i, (w i : ℝ) • thawinrakTrimmedSimplex (G i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathbf{1}_n=(1,\\ldots,1)\\in P_G(1,\\ldots,1)$",
+      "id": "unit-weight-membership",
+      "lean_fragment": "(1 : Fin n → ℝ) ∈ thawinrakPolytope G (fun _ => 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer weight vector $\\mathbf{y}=(y_1,\\ldots,y_m)$ with $y_i\\geq 1$ for each $i$",
+      "id": "positive-integral-weights",
+      "lean_fragment": "∀ (w : Fin m → ℕ), (∀ i, 1 ≤ w i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a lattice polytope $P$ of affine dimension $d$, write its Ehrhart polynomial $\\operatorname{Ehr}(P,t)=|tP\\cap\\mathbb{Z}^n|$",
+      "id": "affine-dimension-and-lattice-count",
+      "lean_fragment": "noncomputable def thawinrakDimension {n : ℕ} (P : Set (Fin n → ℝ)) : ℕ :=\n  Module.finrank ℝ (affineSpan ℝ P).direction\n\n/-- The lattice-point count in the `t`-th dilate. -/\nnoncomputable def thawinrakEhrhart {n : ℕ} (P : Set (Fin n → ℝ)) (t : ℕ) : ℕ :=\n  Nat.card {z : Fin n → ℤ // (fun j => (z j : ℝ)) ∈ (t : ℝ) • P}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in the basis $t^i(1+t)^{d-i}$ for $0\\leq i\\leq d$. Magic positivity means that all its coefficients in this basis are nonnegative.",
+      "id": "magic-positivity",
+      "lean_fragment": "def thawinrakMagicEval {d : ℕ} (c : Fin (d + 1) → ℚ) (t : ℚ) : ℚ :=\n  ∑ i : Fin (d + 1), c i * (t ^ i.val * (1 + t) ^ (d - i.val))\n\n/-- Thawinrak, arXiv:2612.13314v1, Conjecture 6.1 on p. 24. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ) (G : Fin m → Finset (Fin n)),\n    (1 : Fin n → ℝ) ∈ thawinrakPolytope G (fun _ => 1) →\n    ∀ (w : Fin m → ℕ), (∀ i, 1 ≤ w i) →\n      ∃ c : Fin (thawinrakDimension (thawinrakPolytope G w) + 1) → ℚ,\n        (∀ i, 0 ≤ c i) ∧ ∀ t : ℕ,\n          thawinrakMagicEval c t = thawinrakEhrhart (thawinrakPolytope G w) t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b5d1d696d03a268b08fed4fcc203077d970007c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the positive-weight domain, actual Minkowski sum, Ehrhart counts, and nonnegative magic basis expansion explicit.",
+      "credit": "Warut Thawinrak posed Conjecture 6.1 in arXiv:2612.13314v1. TrureTuring later gave a formal disproof using a six-dimensional unit-weight graph.",
+      "motivation": "The conjecture tests whether the presence of the all-ones point in the unit-weight sum forces magic positivity under all positive integral weightings.",
+      "statement": "For every finite bipartite graph $G$ with $m$ left and $n$ right vertices such that $\\mathbf{1}_n=(1,\\ldots,1)\\in P_G(1,\\ldots,1)$, and for every integer weight vector $\\mathbf{y}=(y_1,\\ldots,y_m)$ with $y_i\\geq 1$ for each $i$, the polytope $P_G(\\mathbf{y})$ is magic positive. By Lemma 2.1 of the paper this would imply that $h^*(P_G(\\mathbf{y}),z)$ has only real roots.",
+      "title": "Thawinrak’s Conjecture 6.1 on magic positivity of bipartite Minkowski sums"
+    },
+    "zh": {
+      "contribution": "形式陈述保留实际的 Minkowski 和、正整数权重范围、各整数伸缩的格点计数和魔法基底系数的非负性。",
+      "credit": "Warut Thawinrak 在 arXiv:2612.13314v1 提出猜想 6.1。TrureTuring 随后用一个六维且权重均为一的二部图多胞体给出形式化否证。",
+      "motivation": "猜想考察单位权重和包含全一向量这项条件，能否保证任意正整数权重下的魔法正性。",
+      "statement": "给定任意有限二部图 $G$，设它有 $m$ 个左顶点和 $n$ 个右顶点，且$\\mathbf{1}_n=(1,\\ldots,1)\\in P_G(1,\\ldots,1)$。对任意整数权重向量 $\\mathbf{y}=(y_1,\\ldots,y_m)$，只要每个 $y_i\\geq 1$，多胞体 $P_G(\\mathbf{y})$ 就具有魔法正性。由原文引理 2.1，这将推出其 $h^*(P_G(\\mathbf{y}),z)$ 多项式只有实根。",
+      "title": "Thawinrak 猜想 6.1：二部图 Minkowski 和的魔法正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-083047-F0F0-ThawinrakBipartiteMinkowskiMagicPositivity",
+  "review_scope": {
+    "boundary_cases": "Empty left neighborhoods contribute the origin. Zero right dimension gives a point. Unit weights, zero dilate, and both endpoint basis indices are included.",
+    "correspondence": {
+      "conclusion": "The Ehrhart polynomial of each such weighted Minkowski sum has nonnegative coefficients in the magic basis of its affine dimension.",
+      "correspondence": "Integer vertex sums make the polytope a lattice polytope. The rational triangular change of basis and equality at all natural dilates identify precisely its magic coefficients.",
+      "definitions": "Left neighborhoods index the coordinate simplices containing zero. Pointwise sums and scalar multiplication define the polytope. Its affine dimension and the integer points of its dilates give the data for its Ehrhart expansion.",
+      "hypotheses": "The unit-weight Minkowski sum contains the all-ones vector. Each weight in the polytope tested for magic positivity is an arbitrary integer at least one.",
+      "reviewer": "site-review-NZuZxMnKLYsofz3YmxSLnkeNUQc9H7AkXffNReapt84",
+      "scope": "The target covers all finite bipartite graphs satisfying the premise. Real-rootedness follows from magic positivity by Lemma 2.1. Problem 6.4 and Conjecture 6.3 have separate scopes.",
+      "source_statement": "Warut Thawinrak, arXiv:2612.13314v1, section 6, Conjecture 6.1 on page 24. Equations (1), (7), (9), and (10) and Lemma 2.1 give its mathematical context."
+    },
+    "dependencies": "The frozen target uses Mathlib only. Ehrhart polynomial existence and the triangular change of basis justify the correspondence. The pinned TrureTuring declaration is a dependency of the separate disproof.",
+    "domains": "Both bipartite part sizes and all labeled neighborhoods are finite. Coordinates are real, lattice coordinates are integral, weights are positive integers, and dilates range over the natural numbers.",
+    "nonvacuity": "The diagonal graph has unit cube as its baseline sum and gives a nontrivial instance of the premise. The six-dimensional refutation also satisfies it by its diagonal.",
+    "preparer": "site-publication-0b5d1d696d03a268b08fed4fcc203077d970007c",
+    "reviewer": "site-review-NZuZxMnKLYsofz3YmxSLnkeNUQc9H7AkXffNReapt84",
+    "source_sha256": "6f36f0aa322ff91aec4aea6d11216b3b2ab211384e3e4fd2bbaba545ff9d7908",
+    "target_digest": "a0c3f2a4344e025b968110691b0edacc789d8e08b4eaee6ff1e8602b2f9f47ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Warut Thawinrak"
+    ],
+    "locator": "§6, Conjecture 6.1, p. 24 (printed and PDF page), “Magic positivity for P_G containing 1.” Definitions in Eq. (1), §2.1, and Eqs. (9)–(10).",
+    "path": "README.md",
+    "prior_credit": "Thawinrak posed Conjecture 6.1 in v1, proved magic positivity for the preorder-filter family Qτ(1,v) in Theorem 1 and for cube-augmented sums in Corollary 1.3. TrureTuring’s pinned ThawinrakMagicPositivity.result refutes the full magic-positivity assertion with a six-dimensional unit-weight counterexample.",
+    "revision": "0b5d1d696d03a268b08fed4fcc203077d970007c",
+    "sha256": "6f36f0aa322ff91aec4aea6d11216b3b2ab211384e3e4fd2bbaba545ff9d7908"
+  },
+  "source_digest": "6f36f0aa322ff91aec4aea6d11216b3b2ab211384e3e4fd2bbaba545ff9d7908",
+  "sources": {
+    "README.md": {
+      "sha256": "6f36f0aa322ff91aec4aea6d11216b3b2ab211384e3e4fd2bbaba545ff9d7908"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Combination\nimport Mathlib.Analysis.Convex.StdSimplex\nimport Mathlib.Algebra.Group.Pointwise.Set.BigOperators\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional\nimport Mathlib.SetTheory.Cardinal.NatCard\n\nopen scoped BigOperators Pointwise\n\n/-- The convex hull of zero and the coordinate vectors indexed by `I`. -/\ndef thawinrakTrimmedSimplex {n : ℕ} (I : Finset (Fin n)) : Set (Fin n → ℝ) :=\n  convexHull ℝ (insert 0 ((fun j => Pi.single j (1 : ℝ)) '' (I : Set (Fin n))))\n\n/-- The weighted Minkowski sum of the simplices for the left neighborhoods. -/\nnoncomputable def thawinrakPolytope {m n : ℕ}\n    (G : Fin m → Finset (Fin n)) (w : Fin m → ℕ) : Set (Fin n → ℝ) :=\n  ∑ i, (w i : ℝ) • thawinrakTrimmedSimplex (G i)\n\n/-- The affine dimension of the polytope. -/\nnoncomputable def thawinrakDimension {n : ℕ} (P : Set (Fin n → ℝ)) : ℕ :=\n  Module.finrank ℝ (affineSpan ℝ P).direction\n\n/-- The lattice-point count in the `t`-th dilate. -/\nnoncomputable def thawinrakEhrhart {n : ℕ} (P : Set (Fin n → ℝ)) (t : ℕ) : ℕ :=\n  Nat.card {z : Fin n → ℤ // (fun j => (z j : ℝ)) ∈ (t : ℝ) • P}\n\n/-- Evaluation of the degree-`d` magic-basis expansion. -/\ndef thawinrakMagicEval {d : ℕ} (c : Fin (d + 1) → ℚ) (t : ℚ) : ℚ :=\n  ∑ i : Fin (d + 1), c i * (t ^ i.val * (1 + t) ^ (d - i.val))\n\n/-- Thawinrak, arXiv:2612.13314v1, Conjecture 6.1 on p. 24. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ) (G : Fin m → Finset (Fin n)),\n    (1 : Fin n → ℝ) ∈ thawinrakPolytope G (fun _ => 1) →\n    ∀ (w : Fin m → ℕ), (∀ i, 1 ≤ w i) →\n      ∃ c : Fin (thawinrakDimension (thawinrakPolytope G w) + 1) → ℚ,\n        (∀ i, 0 ≤ c i) ∧ ∀ t : ℕ,\n          thawinrakMagicEval c t = thawinrakEhrhart (thawinrakPolytope G w) t\n",
+    "state": "preparing",
+    "target_digest": "a0c3f2a4344e025b968110691b0edacc789d8e08b4eaee6ff1e8602b2f9f47ec"
+  },
+  "target_id": "proposition"
+}

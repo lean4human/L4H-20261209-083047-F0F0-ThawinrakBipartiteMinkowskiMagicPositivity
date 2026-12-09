@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty neighborhood gives the singleton origin, so an isolated left vertex contributes the additive identity to the Minkowski sum.",
+      "clause": "bipartite-graph-and-simplex",
+      "conclusion": "Each Lean summand uses exactly the convex hull of the origin and the designated coordinate vectors in the real ambient space.",
+      "definitions": "Renumbering labels converts the left neighborhoods to finite subsets of Fin n. Pi.single j 1 is the coordinate vector e_j and insert 0 adds the origin to the convex hull.",
+      "dependencies": "Uses Mathlib finite index types, real-valued functions, Pi.single and convexHull to implement the labeled construction.",
+      "hypotheses": "Graph data impose no extra restriction such as connectivity, a square bipartition, or distinct neighborhoods. The all-ones premise is applied to the assembled sum.",
+      "nonvacuity": "Every left neighborhood, including a singleton, gives a nonempty summand because the origin is a vertex of the convex hull.",
+      "quantifiers": "The outer binders range over both finite part sizes and every family of subsets of the right part indexed by the left part.",
+      "scope_and_credit": "Thawinrak defines the zero-vertex simplex on page 2 and the labeled left neighborhoods in equation (9) on page 5 of arXiv v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty sum is the singleton origin. Each positive integer multiple of a zero-vertex simplex still contains the origin.",
+      "clause": "weighted-minkowski-sum",
+      "conclusion": "The Lean set implements equation (10) for both the all-unit baseline and the weighted polytope whose Ehrhart counts are tested.",
+      "definitions": "Scoped pointwise addition of sets is Minkowski addition. Scalar action on the point set sends each real vector x to the real cast of w i times x.",
+      "dependencies": "Uses the frozen simplex definition and Mathlib pointwise set operations and finite sums in the real ambient space.",
+      "hypotheses": "The construction is specialized to natural weights, which cover the positive integral weights used in the conjecture and the unit vector used for its premise.",
+      "nonvacuity": "The all-unit sum of the m = n singleton-neighborhood graph is the unit cube, an explicit member of the paper’s family.",
+      "quantifiers": "There is one scalar weight and one summand for each left vertex. Identical neighborhoods retain their separate positions in the sum.",
+      "scope_and_credit": "Equation (10) distinguishes the weighted sum and its unit-weight shorthand. Theorem 1 and Corollary 1.3 cover other families specified by Thawinrak.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is zero the all-ones function equals the origin and every sum is a point. For m zero and n positive the premise fails.",
+      "clause": "unit-weight-membership",
+      "conclusion": "Whenever that prerequisite holds, the implication requires magic positivity for each positive weight choice for the same graph.",
+      "definitions": "The pointwise one in Fin n → ℝ has every right coordinate equal to one, and the constant weight function separately assigns one to every left index.",
+      "dependencies": "Uses the exact weighted Minkowski construction specialized to one, together with the pointwise multiplicative identity of the real coordinate functions.",
+      "hypotheses": "The prerequisite is ordinary set membership in the unaugmented unit-weight polytope defined in equation (10), with no interior or boundary qualifier.",
+      "nonvacuity": "In the diagonal singleton-neighborhood graph, choose the diagonal unit vectors in the corresponding simplices. Their sum has every coordinate equal to one.",
+      "quantifiers": "After fixing every finite bipartite graph, the premise is evaluated once for its unit-weight sum before quantifying over all positive weights.",
+      "scope_and_credit": "This is the premise of Thawinrak’s Conjecture 6.1. The simplex in Remark 6.2 for n at least two fails it because the sum of coordinates of every point is at most one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights equal to one attain the allowed lower bound. When the left part is empty the only weight function has an empty domain and satisfies the bound.",
+      "clause": "positive-integral-weights",
+      "conclusion": "For each such weight vector the expansion coefficients are chosen for its own weighted polytope, so they may vary with the weights.",
+      "definitions": "Natural weights with lower bound one correspond bijectively to the paper’s integer weights at least one, with unchanged scalar multiplication after casting to the reals.",
+      "dependencies": "Uses the natural number order for the lower bound and the frozen scalar-cast convention in the Minkowski sum definition.",
+      "hypotheses": "The fixed baseline premise precedes the universal weight binder, and the indexwise bound admits only positive integers for the weighted sum.",
+      "nonvacuity": "The all-unit weight vector always satisfies the indexwise bound and supplies a test case for every graph satisfying the baseline premise.",
+      "quantifiers": "For each admissible graph the target universally quantifies over all weight functions and tests the lower bound at every left index.",
+      "scope_and_credit": "The weight range is the one stated in Thawinrak’s Conjecture 6.1. The separate cube-augmented Corollary 1.3 allows nonnegative weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the nonempty polytope dilates to the origin and the count is one. In dimension zero the same singleton count holds for all dilates.",
+      "clause": "affine-dimension-and-lattice-count",
+      "conclusion": "The counts are finite because the dilates are bounded. Ehrhart theory supplies the degree-d polynomial whose values are these exact counts.",
+      "definitions": "The direction of the affine span has real dimension d. The counted subtype consists of exactly those integer vectors whose real coordinate casts lie in the dilated set.",
+      "dependencies": "The Lean side uses affineSpan, Module.finrank and Nat.card. The correspondence uses the Ehrhart polynomial of a lattice polytope from the paper’s introduction and section 2.1.",
+      "hypotheses": "Every summand is the convex hull of finitely many lattice vertices after positive integral scaling. Its Minkowski sum is the convex hull of finitely many sums of such vertices.",
+      "nonvacuity": "The origin belongs to every weighted sum and every dilate and contributes an integer point. The count is also finite at all natural dilates.",
+      "quantifiers": "The definitions apply to each weighted polytope, and the target compares the expansion with its lattice-point count at every natural dilate.",
+      "scope_and_credit": "Thawinrak states the counting convention on pages 1 and 4. The use of the dimension of the affine span makes explicit the basis degree in equations (1) and (7).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index range includes both i = 0 and i = d, with subtraction d-i exact on that range. Evaluation at t = 0 forces the constant basis coefficient to be one.",
+      "clause": "magic-positivity",
+      "conclusion": "The existential condition is exactly nonnegativity of the magic coefficients. Lemma 2.1 supplies the real-rooted h* consequence, so adjoining it to the assertion would be redundant.",
+      "definitions": "The evaluator sums c_i times t^i(1+t)^(d-i). Its basis matrix with respect to the monomials is triangular with diagonal one, so the Ehrhart polynomial has unique rational coordinates in this basis.",
+      "dependencies": "Uses the frozen rational evaluator and exact lattice counts, polynomial uniqueness on infinitely many points, and equation (7) for rational coefficients.",
+      "hypotheses": "For an admissible graph and positive integral weights the sum is a lattice polytope. The equality of polynomial evaluations at all natural t implies polynomial equality over the rationals.",
+      "nonvacuity": "For the diagonal unit-weight graph the Ehrhart polynomial is (1+t)^n and the coefficient vector has c_0 = 1 and all its other entries zero.",
+      "quantifiers": "One vector of d+1 coefficients must work for all lattice dilates of the fixed weighted polytope, and the nonnegativity constraint applies to every coefficient.",
+      "scope_and_credit": "Thawinrak posed the positive assertion in Conjecture 6.1. The later TrureTuring result refutes that assertion. The universal h* real-rootedness of integral polymatroids is Conjecture 6.3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bbe4f2e1a0b3b90c52fd107b722da3d7df8d9f2fde45968d7598500cb56f7252",
+  "repository": "lean4human/L4H-20261209-083047-F0F0-ThawinrakBipartiteMinkowskiMagicPositivity",
+  "reviewer_operation": "site-review-NZuZxMnKLYsofz3YmxSLnkeNUQc9H7AkXffNReapt84",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the arXiv v1 PDF, including the exact Conjecture 6.1 wording on page 24, with the frozen README, both publication translations and the frozen Lean bytes. The graph, origin-containing coordinate simplices, weighted Minkowski set, membership at unit weights, positive integer weights, affine dimension, natural dilate lattice counts and nonnegative magic coefficients cover the complete assertion. The paper gives real-rootedness as a consequence of magic positivity via Lemma 2.1. The proof in the paper concerns the preorder-filter and cube-augmented families. The exact fixed TrureTuring statement negates the universal magic positivity assertion with a unit-weight witness, while Conjecture 6.3 and the three scopes of Problem 6.4 have separate coordinates.",
+  "source_digest": "6f36f0aa322ff91aec4aea6d11216b3b2ab211384e3e4fd2bbaba545ff9d7908",
+  "target_id": "proposition"
+}

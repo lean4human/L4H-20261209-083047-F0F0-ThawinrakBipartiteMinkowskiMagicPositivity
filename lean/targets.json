@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-083047-F0F0-ThawinrakBipartiteMinkowskiMagicPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite bipartite graph $G$ with $m$ left and $n$ right vertices such that $\\mathbf{1}_n=(1,\\ldots,1)\\in P_G(1,\\ldots,1)$, and for every integer weight vector $\\mathbf{y}=(y_1,\\ldots,y_m)$ with $y_i\\geq 1$ for each $i$, the polytope $P_G(\\mathbf{y})$ is magic positive. By Lemma 2.1 of the paper this would imply that $h^*(P_G(\\mathbf{y}),z)$ has only real roots.",
+          "title": "Thawinrak’s Conjecture 6.1 on magic positivity of bipartite Minkowski sums",
+          "value": "The conjecture tests whether one lattice-point membership condition on the unit-weight sum forces nonnegativity in the magic basis across all positive integer weights. Magic positivity connects Ehrhart enumeration to real-rooted h* polynomials."
+        },
+        "zh": {
+          "statement": "给定任意有限二部图 $G$，设它有 $m$ 个左顶点和 $n$ 个右顶点，且$\\mathbf{1}_n=(1,\\ldots,1)\\in P_G(1,\\ldots,1)$。对任意整数权重向量 $\\mathbf{y}=(y_1,\\ldots,y_m)$，只要每个 $y_i\\geq 1$，多胞体 $P_G(\\mathbf{y})$ 就具有魔法正性。由原文引理 2.1，这将推出其 $h^*(P_G(\\mathbf{y}),z)$ 多项式只有实根。",
+          "title": "Thawinrak 猜想 6.1：二部图 Minkowski 和的魔法正性",
+          "value": "这个猜想检验单位权重和的一个格点成员条件，能否保证所有正整数权重所对应的魔法基底系数非负。魔法正性把 Ehrhart 格点计数与 h* 多项式的实根性联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Warut Thawinrak"
+        ],
+        "locator": "§6, Conjecture 6.1, p. 24 (printed and PDF page), “Magic positivity for P_G containing 1.” Definitions in Eq. (1), §2.1, and Eqs. (9)–(10).",
+        "path": "README.md",
+        "prior_credit": "Thawinrak posed Conjecture 6.1 in v1, proved magic positivity for the preorder-filter family Qτ(1,v) in Theorem 1 and for cube-augmented sums in Corollary 1.3. TrureTuring’s pinned ThawinrakMagicPositivity.result refutes the full magic-positivity assertion with a six-dimensional unit-weight counterexample.",
+        "revision": "0b5d1d696d03a268b08fed4fcc203077d970007c",
+        "sha256": "6f36f0aa322ff91aec4aea6d11216b3b2ab211384e3e4fd2bbaba545ff9d7908"
+      },
+      "state": "preparing",
+      "target_digest": "a0c3f2a4344e025b968110691b0edacc789d8e08b4eaee6ff1e8602b2f9f47ec"
+    }
+  }
 }

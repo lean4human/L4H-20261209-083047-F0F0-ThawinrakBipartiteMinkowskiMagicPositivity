@@ -24,6 +24,30 @@
           "value": "这个猜想检验单位权重和的一个格点成员条件，能否保证所有正整数权重所对应的魔法基底系数非负。魔法正性把 Ehrhart 格点计数与 h* 多项式的实根性联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty left neighborhoods contribute the origin. Zero right dimension gives a point. Unit weights, zero dilate, and both endpoint basis indices are included.",
+        "correspondence": {
+          "conclusion": "The Ehrhart polynomial of each such weighted Minkowski sum has nonnegative coefficients in the magic basis of its affine dimension.",
+          "correspondence": "Integer vertex sums make the polytope a lattice polytope. The rational triangular change of basis and equality at all natural dilates identify precisely its magic coefficients.",
+          "definitions": "Left neighborhoods index the coordinate simplices containing zero. Pointwise sums and scalar multiplication define the polytope. Its affine dimension and the integer points of its dilates give the data for its Ehrhart expansion.",
+          "hypotheses": "The unit-weight Minkowski sum contains the all-ones vector. Each weight in the polytope tested for magic positivity is an arbitrary integer at least one.",
+          "reviewer": "site-review-NZuZxMnKLYsofz3YmxSLnkeNUQc9H7AkXffNReapt84",
+          "scope": "The target covers all finite bipartite graphs satisfying the premise. Real-rootedness follows from magic positivity by Lemma 2.1. Problem 6.4 and Conjecture 6.3 have separate scopes.",
+          "source_statement": "Warut Thawinrak, arXiv:2612.13314v1, section 6, Conjecture 6.1 on page 24. Equations (1), (7), (9), and (10) and Lemma 2.1 give its mathematical context."
+        },
+        "dependencies": "The frozen target uses Mathlib only. Ehrhart polynomial existence and the triangular change of basis justify the correspondence. The pinned TrureTuring declaration is a dependency of the separate disproof.",
+        "domains": "Both bipartite part sizes and all labeled neighborhoods are finite. Coordinates are real, lattice coordinates are integral, weights are positive integers, and dilates range over the natural numbers.",
+        "evidence": {
+          "audit_sha256": "a1a2b4c798b3db990e9d8ac2e0432ec575d7c22b9044ad5f0b97ca072feacb62",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bbe4f2e1a0b3b90c52fd107b722da3d7df8d9f2fde45968d7598500cb56f7252"
+        },
+        "nonvacuity": "The diagonal graph has unit cube as its baseline sum and gives a nontrivial instance of the premise. The six-dimensional refutation also satisfies it by its diagonal.",
+        "preparer": "site-publication-0b5d1d696d03a268b08fed4fcc203077d970007c",
+        "reviewer": "site-review-NZuZxMnKLYsofz3YmxSLnkeNUQc9H7AkXffNReapt84",
+        "source_sha256": "6f36f0aa322ff91aec4aea6d11216b3b2ab211384e3e4fd2bbaba545ff9d7908",
+        "target_digest": "a0c3f2a4344e025b968110691b0edacc789d8e08b4eaee6ff1e8602b2f9f47ec"
+      },
       "source": {
         "authors": [
           "Warut Thawinrak"
@@ -34,7 +58,7 @@
         "revision": "0b5d1d696d03a268b08fed4fcc203077d970007c",
         "sha256": "6f36f0aa322ff91aec4aea6d11216b3b2ab211384e3e4fd2bbaba545ff9d7908"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a0c3f2a4344e025b968110691b0edacc789d8e08b4eaee6ff1e8602b2f9f47ec"
     }
   }
